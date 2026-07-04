@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #0f0f0f;
+  color: #fcfcfc;
+  font-family: 'DotGothic16', 'Noto Sans JP', monospace;
+  image-rendering: pixelated;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* ---- レトロRPG UI 部品 ---- */
+
+/* DQ風メッセージウィンドウ（黒地・白枠・角の黒縁） */
+.pixel-frame {
+  background: #0f0f0f;
+  border: 3px solid #fcfcfc;
+  box-shadow: 0 0 0 3px #0f0f0f;
+}
+
+/* 押せる立体ボタン（ベベル陰影、押すと凹む） */
+.pixel-btn {
+  border: 3px solid #0f0f0f;
+  box-shadow:
+    inset -3px -3px 0 0 rgba(0, 0, 0, 0.45),
+    inset 3px 3px 0 0 rgba(255, 255, 255, 0.35);
+}
+.pixel-btn:active:not(:disabled) {
+  box-shadow: inset 3px 3px 0 0 rgba(0, 0, 0, 0.45);
+  transform: translateY(2px);
+}
+.pixel-btn:disabled {
+  opacity: 0.4;
+}
+
+/* CRT風スキャンライン + 四隅ビネット（全画面オーバーレイ） */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.35) 100%),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.16) 0px,
+      rgba(0, 0, 0, 0.16) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
